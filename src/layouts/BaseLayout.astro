@@ -10,6 +10,38 @@ interface Props {
 
 const { title, description = 'Mythri Waterproofing — Professional waterproofing solutions for terrace, bathroom, and walls in Hyderabad.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(`${base}logo.png`, Astro.site);
+
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${canonicalURL.origin}${base}#business`,
+  name: 'Mythri Waterproofing Solutions',
+  image: ogImageURL.href,
+  logo: ogImageURL.href,
+  url: `${canonicalURL.origin}${base}`,
+  telephone: ['+91 95506 67148', '+91 90529 45434'],
+  email: 'mythriwaterproofingworks@gmail.com',
+  priceRange: '$$',
+  description: 'Professional waterproofing solutions for terraces, bathrooms, walls, and water tanks — serving Hyderabad and surrounding areas for 20+ years.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Uppal',
+    addressLocality: 'Hyderabad',
+    addressRegion: 'Telangana',
+    postalCode: '500039',
+    addressCountry: 'IN',
+  },
+  areaServed: ['Hyderabad', 'Secunderabad', 'Nalgonda', 'Visakhapatnam', 'Bangalore'],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
+  sameAs: ['https://www.instagram.com/mythriwaterproofing'],
+};
 ---
 
 <!doctype html>
@@ -18,12 +50,30 @@ const base = import.meta.env.BASE_URL;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mythri Waterproofing" />
+    <meta property="og:title" content={`${title} | Mythri Waterproofing`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} | Mythri Waterproofing`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" sizes="any" href={`${base}logo.png`} />
     <link rel="shortcut icon" href={`${base}logo.png`} />
     <title>{title} | Mythri Waterproofing</title>
+    <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd)} />
   </head>
   <body class="font-sans text-ink antialiased bg-white">
     <Header />
