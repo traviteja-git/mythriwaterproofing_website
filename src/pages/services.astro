@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site?.origin ?? '';
 
 const services = [
   {
@@ -221,6 +222,23 @@ const services = [
     </svg>`,
   },
 ];
+
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map(({ title, description, id }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: title,
+      description,
+      url: `${siteOrigin}${base}services#${id}`,
+      areaServed: 'Hyderabad',
+      provider: { '@id': `${siteOrigin}${base}#business` },
+    },
+  })),
+};
 ---
 
 <BaseLayout
@@ -327,3 +345,5 @@ const services = [
   </section>
 
 </BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} />

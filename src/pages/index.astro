@@ -75,10 +75,10 @@ const clients = [
 ];
 ---
 
-<BaseLayout title="Home" description="Mythri Waterproofing — Professional waterproofing for terrace, bathroom, walls and water tanks in Hyderabad. Free site inspection.">
+<BaseLayout title="Waterproofing Services in Hyderabad | Mythri Waterproofing" description="Professional waterproofing for terrace, bathroom, walls & water tanks in Hyderabad. 20+ years experience, 1000+ projects. Free site inspection.">
 
   <!-- ① Hero -->
-  <section class="bg-bg-light py-20 px-4">
+  <section class="bg-bg-light pt-20 pb-12 px-4">
     <div class="max-w-5xl mx-auto text-center">
       <!-- eyebrow -->
       <div class="inline-flex items-center gap-2 mb-5">
@@ -120,12 +120,22 @@ const clients = [
   </section>
 
   <!-- ② Brand strip -->
-  <section class="bg-brand py-5 px-4">
-    <div class="max-w-5xl mx-auto flex flex-wrap justify-center items-center gap-6">
-      <span class="text-white/40 text-xs uppercase tracking-[1.6px] font-bold">We use</span>
-      {['Dr. Fixit', 'Fosroc', 'Sika', 'Asian Paints SmartCare', 'CICO'].map(b => (
-        <span class="text-white/70 font-bold text-sm">{b}</span>
-      ))}
+  <section class="bg-brand py-4 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="block text-white/40 text-xs uppercase tracking-[1.6px] font-bold mb-2">We Use</span>
+      <div class="flex flex-wrap justify-center items-center gap-2.5">
+        {[
+          { name: 'Dr. Fixit', img: `${base}images/materials/dr-fixit.png` },
+          { name: 'Fosroc', img: `${base}images/materials/fosroc.png` },
+          { name: 'Sika', img: `${base}images/materials/sika.png` },
+          { name: 'Asian Paints SmartCare', img: `${base}images/materials/asian-paints-smartcare.png` },
+          { name: 'CICO', img: `${base}images/materials/cico.png` },
+        ].map(({ name, img }) => (
+          <div class="bg-white/95 rounded-md px-2 py-1 flex items-center justify-center">
+            <img src={img} alt={name} loading="eager" class="h-5 sm:h-6 w-auto object-contain" />
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
