@@ -39,14 +39,14 @@ const base = import.meta.env.BASE_URL;
       <div class="text-white font-bold text-xs uppercase tracking-[1.6px] mb-4">Services</div>
       <ul class="space-y-2.5 text-sm">
         {[
-          ['Terrace Waterproofing','terrace'],
-          ['Bathroom Waterproofing','bathroom'],
-          ['Wall & Facade','wall'],
-          ['Water Tank / Sump','tank'],
-          ['Basement','basement'],
-          ['Balcony & Podium','balcony'],
-        ].map(([label, id]) => (
-          <li><a href={`${base}services#${id}`} class="hover:text-white transition-colors">{label}</a></li>
+          ['Terrace Waterproofing', 'terrace-waterproofing-hyderabad'],
+          ['Bathroom Waterproofing', 'bathroom-waterproofing-hyderabad'],
+          ['Wall & Facade', 'wall-facade-waterproofing-hyderabad'],
+          ['Water Tank / Sump', 'water-tank-sump-waterproofing-hyderabad'],
+          ['Basement', 'basement-waterproofing-hyderabad'],
+          ['Balcony & Podium', 'balcony-podium-waterproofing-hyderabad'],
+        ].map(([label, slug]) => (
+          <li><a href={`${base}${slug}`} class="hover:text-white transition-colors">{label}</a></li>
         ))}
       </ul>
     </div>
